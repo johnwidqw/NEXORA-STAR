@@ -1,0 +1,9 @@
+server/.env
+server/node_modules/
+server/data/
+backups/
+android/.gradle/
+android/local.properties
+android/**/build/
+*.jks
+*.keystore

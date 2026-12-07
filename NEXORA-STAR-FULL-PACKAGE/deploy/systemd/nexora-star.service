@@ -1,0 +1,21 @@
+[Unit]
+Description=NEXORA STAR API
+After=network.target
+
+[Service]
+Type=simple
+User=nexora
+Group=nexora
+WorkingDirectory=/opt/nexora-star/server
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/nexora-star/server/.env
+ExecStart=/usr/bin/node /opt/nexora-star/server/src/index.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/nexora-star/server/data
+
+[Install]
+WantedBy=multi-user.target

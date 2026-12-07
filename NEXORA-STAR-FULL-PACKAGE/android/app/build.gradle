@@ -1,0 +1,20 @@
+plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android' }
+android {
+ namespace 'com.nexorastar.app'
+ compileSdk 35
+ defaultConfig {
+  applicationId 'com.nexorastar.app'
+  minSdk 24
+  targetSdk 35
+  versionCode 20
+  versionName '2.0.0'
+  // Set with: ./gradlew assembleRelease -PNEXORA_BASE_URL=https://your-domain
+  def endpoint = project.findProperty('NEXORA_BASE_URL') ?: 'https://YOUR-DOMAIN.example'
+  buildConfigField 'String', 'BASE_URL', '\"' + endpoint + '\"'
+ }
+ buildFeatures { buildConfig true }
+}
+
+dependencies {
+ implementation 'androidx.core:core-ktx:1.15.0'
+}
